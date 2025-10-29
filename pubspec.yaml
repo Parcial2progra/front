@@ -1,5 +1,5 @@
 name: ecommerceapp_parcial2
-description: "A new Flutter project."
+description: "Frontend Flutter para el proyecto EcommerceApp Parcial 2"
 publish_to: 'none'
 version: 0.1.0
 
@@ -9,6 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  http: ^1.2.2
+  shared_preferences: ^2.3.2
 
 dev_dependencies:
   flutter_test:
