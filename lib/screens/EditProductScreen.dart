@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../Services/ApiService.dart';
 import '../models/product.dart';
 
+//realizar pruebas en netlify
 class EditProductScreen extends StatefulWidget {
   final Product product;
 
@@ -26,12 +27,15 @@ class _EditProductScreenState extends State<EditProductScreen> {
   void initState() {
     super.initState();
     nameController = TextEditingController(text: widget.product.name);
-    descriptionController =
-        TextEditingController(text: widget.product.description ?? '');
-    priceController =
-        TextEditingController(text: widget.product.price.toString());
-    stockController =
-        TextEditingController(text: widget.product.stock.toString());
+    descriptionController = TextEditingController(
+      text: widget.product.description ?? '',
+    );
+    priceController = TextEditingController(
+      text: widget.product.price.toString(),
+    );
+    stockController = TextEditingController(
+      text: widget.product.stock.toString(),
+    );
   }
 
   Future<void> updateProduct() async {
@@ -56,9 +60,9 @@ class _EditProductScreenState extends State<EditProductScreen> {
 
       Navigator.pop(context); // Volver al AdminHomeScreen
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error: ${e.toString()}')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Error: ${e.toString()}')));
     } finally {
       setState(() => isLoading = false);
     }
@@ -118,4 +122,3 @@ class _EditProductScreenState extends State<EditProductScreen> {
     );
   }
 }
-
